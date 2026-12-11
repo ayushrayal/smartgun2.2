@@ -162,3 +162,11 @@ Category: personal massage device (wellness, health-adjacent). Not a supplement,
 - **Video slots, needs the client (22).** Unboxing: set `data-video="assets/unboxing.mp4"` on `#boxMedia`. Body areas: add `video:"assets/....mp4"` to each entry in `AREAS`.
 - **Comparison column** kept as "Booking a massage" (V1 content), per the client's answer.
 - V2.1 is saved as `index-v2.1.html`.
+
+## Final polish notes (index.html, 11 Dec 2026, evening)
+
+- **Fonts.** Nohemi Bold (the store's own file) is embedded in index.html, so headings render in Nohemi even when the file is opened locally. Poppins loads from Google Fonts. All Nohemi headings use Bold.
+- **Type scale.** Section H2 48 px desktop / 26 px mobile; lead line 17 / 15 px; card titles 20 / 17 px; card descriptions 14 / 13.5 px; chips 14 px. The hero H1 and the final CTA share the display size.
+- **Removed:** "Levels as published by The Pain Company." and "Noise figures as published by The Pain Company."
+- **What's in the box:** Calf Massager layout (heading and spec rows left, large image right, centred Buy now). Every row comes from the PDP. The video slot is unchanged: set `data-video` on `#boxMedia`.
+- **Hero eyebrow:** "The smart massage gun everyone's switching to."

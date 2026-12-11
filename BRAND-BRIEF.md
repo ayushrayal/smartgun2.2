@@ -145,3 +145,20 @@ Category: personal massage device (wellness, health-adjacent). Not a supplement,
 14. **Customer photos:** the 5 UGC photos are shown as "photos shared by customers in their reviews", not attached to named reviewers. Confirm they are review photos and OK to use.
 15. **Excluded asset:** `MiniMassageGun5b_1.jpg` (heads graphic) says "improve blood flow". Left off the page for claim safety. Socks photo unused because the free-socks mechanism is unconfirmed.
 16. **Nohemi font** is loaded from the brand's Shopify CDN. On a different domain this depends on CORS and the font licence; fallback is Poppins.
+
+### Added in Version 2.1
+17. **Customer photos verified** against the live PDP (alt text "Customer photo from ..."): ugc-1 Vineet Wadhwa, ugc-2 Kartik Shashtri, ugc-3 Nikhil Karthik, ugc-4 Akash J., ugc-5 Rajat M. Hinglish highlights are shown in English and labelled as translated, with the original text in the full-review view.
+18. **What's in the box** (from the PDP tab): 1 Smart Massage Gun, 2 heads (Tapered, Soft Flat), 1 USB Type-C cable, 1 user manual.
+19. **Unboxing video needed.** The section follows the Calf Massager LP pattern (spec list beside a looping muted video). To switch it on, copy the MP4 to assets/ and set data-video="assets/unboxing.mp4" on #unboxMedia in index.html. Until then it shows the real box photo.
+20. **PDP says the soft flat head suits "neck and face"**, so the disclaimer no longer says "do not use on the head"; it now lists throat, spine and bones. Brand to approve the final disclaimer wording.
+
+## Round 5 notes (index.html, 11 Dec 2026)
+
+- **Review ratings corrected.** Earlier versions showed every review as 5 stars. The live PDP data gives 4 stars to Abrar, Nikhil, Rahul, Dhawal and Kartik, and 3 stars to Akash. The review wall now shows all 16 reviews with their real ratings, names, dates, text and photos, unedited (Dhawal's review keeps its own em dash).
+- **Trust-badge row moved.** The PDP's badge row above the bundle (Free shipping / 6-month warranty / Extra 10% off prepaid) is replaced by the three benefit cards below the buttons, as requested in section 13.
+- **Delivery wording, needs the client (21).** The PDP's rotator says Maharashtra 2-3 days, Delhi 4-5, UP and Rajasthan 6-7. The new estimate line is today + 4 to 5 days (Asia/Kolkata), labelled as an estimate. Both appear in the buy box; confirm which promise to keep.
+- **Payment logos.** Visa and Mastercard are the store's own footer marks (white originals), recoloured to their official single colours for the light tiles: `assets/pay-visa.webp`, `assets/pay-mastercard.webp`. The older `pay-visa.png` / `pay-mastercard.png` files were corrupt and are no longer used; they can be deleted.
+- **Gallery images not used.** `MiniMassageGun2_65b991d2` was not among the harvested assets. `MiniMassageGun5b_1` (heads graphic) stays excluded for its "improve blood flow" claim.
+- **Video slots, needs the client (22).** Unboxing: set `data-video="assets/unboxing.mp4"` on `#boxMedia`. Body areas: add `video:"assets/....mp4"` to each entry in `AREAS`.
+- **Comparison column** kept as "Booking a massage" (V1 content), per the client's answer.
+- V2.1 is saved as `index-v2.1.html`.

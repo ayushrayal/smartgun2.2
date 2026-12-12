@@ -83,9 +83,6 @@ p{margin:0}
 .nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .head-actions{display:flex;align-items:center;gap:10px}
 .head-actions .btn{min-height:44px;padding:10px 18px;font-size:14px}
-.cart-btn{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;color:var(--forest)}
-.cart-btn .badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--btn);color:var(--cream);font-size:11.5px;font-weight:600;display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--spring)}
-.cart-btn .badge.on{transform:scale(1)}
 @media (max-width:900px){.nav{display:none}}
 @media (max-width:560px){.head-actions .btn{display:none}.logo img{height:30px}}
 
@@ -166,10 +163,9 @@ p{margin:0}
   .spec-cards b{font-size:18px}
   .spec-cards span{font-size:11.5px;margin-top:2px}
 }
-}
 
 /* ============ 3. Body areas ============ */
-.areas-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 20px;flex-wrap:wrap;margin-bottom:22px}
+.areas-head{margin-bottom:20px}
 .areas-head h2{font-size:var(--h2);white-space:nowrap}
 .areas-head p{font-size:var(--lead);line-height:1.6;color:var(--muted)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
@@ -381,9 +377,9 @@ p{margin:0}
 .box-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:1fr auto auto 1fr auto;grid-template-areas:". media" "head media" "specs media" ". media" "cta cta";column-gap:clamp(40px,6vw,80px)}
 .box-head{grid-area:head;margin-bottom:clamp(22px,2.4vw,30px)}
 .box-head h2{font-size:var(--h2)}
-.box-media{grid-area:media;position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:1;background:var(--plate)}
+.box-media{grid-area:media;position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--plate)}
 .box-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.box-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.box-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 85%}
 .box-specs{grid-area:specs;margin:0;border-top:1px solid var(--line)}
 .box-specs div{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.4}
 .box-specs dt{color:var(--muted)}
@@ -475,14 +471,12 @@ p{margin:0}
 .gift span{flex:1}
 .gift s{font-size:13px;color:#3D6B52;font-weight:400}
 .pbtns{margin-top:20px;display:grid;gap:10px}
-.atc{min-height:47px;border-radius:18px;border:.8px solid #243E2C;background:transparent;color:#243E2C;font-size:15px;letter-spacing:1px}
-.atc:hover{background:rgba(36,62,44,.06)}
-.bnow{min-height:47px;border-radius:16px;border:0;background:#243E2C;color:var(--cream);font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px}
-.bnow .dv{width:1px;height:20px;background:rgba(252,246,239,.35)}
-.bnow .apps{display:flex}
-.bnow .apps img{width:24px;height:24px;border-radius:50%;background:#fff;border:1.5px solid #243E2C}
-.bnow .apps img+img{margin-left:-7px}
-.bnow:hover{filter:brightness(1.08)}
+.atc{min-height:50px;border-radius:16px;border:0;background:#243E2C;color:var(--cream);font-size:15.5px;font-weight:500;letter-spacing:.6px;cursor:pointer}
+.atc:hover{filter:brightness(1.1)}
+.atc:active{transform:scale(.99)}
+.atc-msg{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;min-height:0;max-height:0;overflow:hidden;opacity:0;border-radius:12px;background:#E3EFE7;color:#1F5133;font-size:14px;font-weight:500;transition:opacity .25s,max-height .25s,padding .25s}
+.atc-msg::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;background:#2E7D4F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.atc-msg.on{opacity:1;max-height:60px;padding:11px 14px}
 /* 13. benefit cards + payment logos */
 .perks{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .perks div{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:8px;padding:14px 6px;white-space:nowrap;border-radius:14px;background:#fff;border:1px solid #ece6dd;font-size:12px;font-weight:700;line-height:1.3;color:#1f1f1f}
@@ -550,7 +544,7 @@ p{margin:0}
 .final .trust{margin-top:20px}
 @media (max-width:760px){.final .bg{position:relative;width:100%;height:240px}.final .bg::after{background:linear-gradient(180deg,rgba(20,45,31,0) 40%,#142D1F)}.final .wrap{padding-top:8px}.final .btn{width:100%}}
 
-/* ============ Footer, sticky, drawer ============ */
+/* ============ Footer, sticky ============ */
 .footer{background:var(--ink);color:#D8D6CD;font-size:14px}
 .footer .wrap{padding-top:56px;padding-bottom:110px}
 .f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px}
@@ -570,44 +564,12 @@ p{margin:0}
 .sticky .info span{font-size:12.5px}
 .sticky .btn{min-height:48px;padding:10px 18px;font-size:14.5px}
 @media (min-width:901px){.sticky{display:none}}
-.scrim{position:fixed;inset:0;background:rgba(20,45,31,.45);z-index:90;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
-.scrim.open{opacity:1;visibility:visible}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--cream);z-index:100;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .4s var(--ease);box-shadow:-20px 0 60px -30px rgba(0,0,0,.5)}
-.drawer.open{transform:none}
-.drawer[hidden]{display:none}
-.d-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
-.d-head h2{font-size:24px}
-.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;color:var(--forest)}
-.d-ship{padding:12px 22px;background:var(--deep);color:var(--mint);font-size:13px;display:flex;gap:8px;align-items:center}
-.d-ship .ico{width:18px;height:18px}
-.d-body{flex:1;overflow-y:auto;padding:18px 22px}
-.d-empty{text-align:center;padding:50px 10px}
-.d-empty p{margin:10px 0 20px}
-.cline{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.cline img{width:76px;height:76px;border-radius:12px;object-fit:cover;background:var(--plate)}
-.cline .nm{font-weight:600;color:var(--forest);font-size:15px;line-height:1.35}
-.cline .sub{font-size:12.5px;margin-top:2px}
-.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--r-pill);margin-top:8px;background:var(--paper)}
-.qty button{width:44px;height:38px;border:0;background:none;display:grid;place-items:center;color:var(--forest)}
-.qty button .ico{width:16px;height:16px}
-.qty output{min-width:22px;text-align:center;font-weight:600;color:var(--forest);font-size:14px}
-.cline .lp{text-align:right;font-weight:600;color:var(--forest);font-size:15px}
-.cline .rm{display:block;margin-top:8px;font-size:12.5px;background:none;border:0;padding:4px 0;text-decoration:underline;color:var(--text);min-height:24px}
-.giftline{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--forest)}
-.giftline img{width:56px;height:56px;border-radius:10px;justify-self:center}
-.giftline small{display:block;font-size:12px;color:var(--muted)}
-.upsell{margin-top:14px;white-space:normal;min-height:48px;font-size:14.5px}
-.d-foot{padding:18px 22px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
-.d-foot .row{display:flex;justify-content:space-between;font-size:14.5px;padding:3px 0}
-.d-foot .row.tot{font-weight:600;color:var(--forest);font-size:16px}
-.d-foot .fine{font-size:12px;margin:10px 0 14px;line-height:1.5}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
 @media (max-width:560px){:root{--h3:17px;--desc:13.5px}.area-txt p{font-size:15px}}
-.areas-head{margin-bottom:20px}
 /* ============ Type scale: one size per role on mobile ============ */
 @media (max-width:560px){
   .head h2,.areas-head h2,.scale-top h2,.day-head h2,.rw__title,#cmp-h,.box-head h2{font-size:var(--h2-m)}
@@ -675,10 +637,6 @@ p{margin:0}
     </nav>
     <div class="head-actions">
       <a class="btn btn-primary js-go" href="#buy">Buy now</a>
-      <button class="cart-btn" id="cartOpen" type="button" aria-haspopup="dialog" aria-controls="cart" aria-label="Open cart, 0 items">
-        <svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>
-        <span class="badge" id="cartBadge" aria-hidden="true">0</span>
-      </button>
     </div>
   </div>
 </header>
@@ -940,10 +898,10 @@ p{margin:0}
 <section class="sec bg-sand" id="inside" aria-labelledby="in-h">
   <div class="wrap box-grid">
     <div class="box-head"><h2 id="in-h">What&#8217;s in the box.</h2></div>
-    <!-- UNBOXING VIDEO: set data-video="assets/unboxing.mp4" when the real video is ready. It will play muted and looped while on screen. -->
-    <figure class="box-media" id="boxMedia" data-video="">
+    <!-- UNBOXING VIDEO: assets/unboxing.mp4 (web version of massager_unboxing_demo.MOV). Plays muted and looped while on screen. -->
+    <figure class="box-media" id="boxMedia" data-video="assets/unboxing.mp4" data-poster="assets/unboxing-poster.webp">
       <img id="boxPoster" src="assets/box.webp" width="1100" height="1100" alt="The Smart Massage Gun in front of its green box" loading="lazy" decoding="async">
-      <video id="boxVideo" muted loop playsinline preload="none" hidden aria-label="Unboxing the Smart Massage Gun"></video>
+      <video id="boxVideo" muted loop playsinline preload="metadata" hidden aria-label="Unboxing the Smart Massage Gun"></video>
     </figure>
     <dl class="box-specs">
       <div><dt>Massage gun</dt><dd>1 &#215; Smart Massage Gun</dd></div>
@@ -1024,7 +982,7 @@ p{margin:0}
 
       <div class="pbtns">
         <button class="atc" type="button" id="addCart">Add to Cart</button>
-        <button class="bnow" type="button" id="buyNow"><span id="buyNowLbl">Buy Now at ₹2,700</span><span class="dv" aria-hidden="true"></span><span class="apps" aria-hidden="true"><img src="assets/pay-paytm.png" width="154" height="154" alt=""><img src="assets/pay-phonepe.png" width="154" height="154" alt=""><img src="assets/pay-gpay.png" width="154" height="154" alt=""></span></button>
+        <p class="atc-msg" id="atcMsg" role="status" aria-live="polite"></p>
       </div>
 
       <div class="perks">
@@ -1042,7 +1000,6 @@ p{margin:0}
           <span><img src="assets/pay-phonepe.png" width="154" height="154" alt="PhonePe"></span>
           <span><img src="assets/pay-paytm.png" width="154" height="154" alt="Paytm"></span>
         </div>
-        <p>Secure checkout on paincompany.in</p>
       </div>
 
       <div class="deliv" id="deliv">
@@ -1086,7 +1043,7 @@ p{margin:0}
     <div>
       <details open><summary>Can something this small go deep?<span class="pm" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Yes, for everyday tightness. The tapered head strokes 6 mm into the muscle at up to 2,400 RPM. For heavy, athlete-level work, a full-size gun hits harder.</div></details>
       <details><summary>How long does a charge last?<span class="pm" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">1.5 to 2 hours of continuous use, about 30 sessions. It charges over USB Type-C.</div></details>
-      <details><summary>How do I get ₹2,700?<span class="pm" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Pay by UPI or any prepaid method at checkout. An extra 10% comes off: ₹2,700 for one gun, ₹4,590 for two.</div></details>
+      <details><summary>How do I get ₹2,700?<span class="pm" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Pay by UPI or any prepaid method. An extra 10% comes off: ₹2,700 for one gun, ₹4,590 for two.</div></details>
       <details><summary>Is it good for beginners?<span class="pm" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Yes. Start with the soft flat head and a light touch. It stays gentle until you press in. You can also tap the button to raise the base intensity.</div></details>
       <details><summary>Where shouldn&#8217;t I use it?<span class="pm" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Stay on muscle. Avoid the throat, spine and bones. Pregnant, injured or under medical care? Check with your doctor first.</div></details>
       <details><summary>Delivery and warranty?<span class="pm" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Free shipping, 2 to 3 days in Maharashtra. A 6-month warranty covers manufacturing defects. Physical damage, water damage and normal wear are not covered.</div></details>
@@ -1134,7 +1091,7 @@ p{margin:0}
         </ul>
       </div>
     </div>
-    <p class="disclaimer">The Smart Massage Gun is a personal massage device for relaxation and muscle recovery. It is not intended to diagnose, treat, cure or prevent any disease. If you are pregnant, have a medical condition, an injury, or a pacemaker, consult a doctor before use. Do not use on the throat, spine or bones. Prices include the launch discount; the extra 10% prepaid discount and bundle pricing are applied at checkout. Delivery dates are estimates.</p>
+    <p class="disclaimer">The Smart Massage Gun is a personal massage device for relaxation and muscle recovery. It is not intended to diagnose, treat, cure or prevent any disease. If you are pregnant, have a medical condition, an injury, or a pacemaker, consult a doctor before use. Do not use on the throat, spine or bones. Prices include the launch discount; the extra 10% prepaid discount and bundle pricing are applied when you pay. Delivery dates are estimates.</p>
     <p class="copy">© 2026 The Pain Company. All rights reserved.</p>
   </div>
 </footer>
@@ -1144,32 +1101,12 @@ p{margin:0}
   <a class="btn btn-primary js-go" href="#buy" id="stickyBtn" tabindex="-1">Buy now at ₹2,700</a>
 </div>
 
-<div class="scrim" id="scrim" aria-hidden="true"></div>
-<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-h" hidden>
-  <div class="d-head">
-    <h2 id="cart-h">Your cart</h2>
-    <button class="icon-btn" type="button" id="cartClose" aria-label="Close cart"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
-  </div>
-  <div class="d-ship"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg>Free shipping and a 6-month warranty on every order</div>
-  <div class="d-body" id="cartBody"></div>
-  <div class="d-foot" id="cartFoot">
-    <div class="row"><span>Subtotal</span><span id="cSub">₹0</span></div>
-    <div class="row" id="cBundleRow" style="display:none"><span>2-gun bundle saving</span><span id="cBundle">−₹0</span></div>
-    <div class="row"><span>Shipping</span><span>Free</span></div>
-    <div class="row"><span>Total</span><span id="cTot">₹0</span></div>
-    <div class="row"><span>Extra 10% off with UPI</span><span id="cUpiSave">−₹0</span></div>
-    <div class="row tot"><span>You pay with UPI</span><span id="cUpi">₹0</span></div>
-    <p class="fine">Bundle pricing and the extra 10% prepaid discount are applied at checkout on paincompany.in.</p>
-    <a class="btn btn-primary btn-block" id="checkout" href="https://paincompany.in/cart/47351091724388:1">Checkout securely</a>
-  </div>
-</aside>
 
 <script>
 (function(){
   'use strict';
-  /* Real Shopify data from paincompany.in (11 Dec 2026): product 8276528431204, single variant below.
-     Bundle tiers mirror the store's live "Bundle & Save" widget. */
-  var VARIANT_ID='47351091724388', STORE='https://paincompany.in', PREPAID=0.10;
+  /* Prices and bundle tiers as shown on the live product page. */
+  var PREPAID=0.10;
   var PACKS={single:{units:1,price:3000},duo:{units:2,price:5100}};
   var $=function(s,c){return (c||document).querySelector(s)};
   var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
@@ -1208,10 +1145,6 @@ p{margin:0}
   $$('.pg-thumbs .arr').forEach(function(a){a.addEventListener('click',function(){pg.show(pg.get()+(+a.dataset.step))})});
 
   /* ---------- storage ---------- */
-  var mem={};
-  var store={get:function(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return mem[k]==null?null:mem[k]}},
-             set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){mem[k]=v}}};
-  var cart=store.get('tpc_sg_units'); cart=(typeof cart==='number'&&cart>0)?Math.min(cart,20):0;
 
   /* ---------- Bundle & Save tiers (radiogroup) ---------- */
   var tiers=$$('#tiers .tier');
@@ -1232,75 +1165,18 @@ p{margin:0}
   });
   function renderOffer(){
     var p=PACKS[state.pack],u=upi(p.price);
-    $('#buyNowLbl').textContent='Buy Now at '+inr(u);
     $('#upiAmt').textContent=inr(u);$('#upiSave').textContent=inr(p.price-u);
     $('#stickyBtn').textContent='Buy now at '+inr(u);
     $('#stickySub').textContent=inr(p.price)+', or '+inr(u)+' with UPI';
   }
 
-  /* ---------- cart: count of guns; every pair priced at the live 2-gun bundle ---------- */
-  function priceFor(u){return Math.floor(u/2)*PACKS.duo.price+(u%2)*PACKS.single.price}
-  function checkoutUrl(u){return STORE+'/cart/'+VARIANT_ID+':'+Math.max(u,1)}
-  function save(){store.set('tpc_sg_units',cart)}
-  function add(units){cart=Math.min(cart+units,20);save();renderCart()}
-  function setQty(q){cart=Math.max(0,Math.min(q,20));save();renderCart()}
-  function renderCart(){
-    var u=cart,s=priceFor(u),full=u*PACKS.single.price,badge=$('#cartBadge');
-    badge.textContent=u;badge.classList.toggle('on',u>0);
-    $('#cartOpen').setAttribute('aria-label','Open cart, '+u+(u===1?' item':' items'));
-    var body=$('#cartBody');
-    if(!u){
-      body.innerHTML='<div class="d-empty"><h3>Your cart is empty</h3><p>Deep tissue relief, lighter than your phone.</p><button class="btn btn-primary" type="button" id="emptyAdd">Add 1 gun, ₹3,000</button></div>';
-      $('#emptyAdd').addEventListener('click',function(){add(1)});
-      $('#cartFoot').style.display='none';return;
-    }
-    $('#cartFoot').style.display='';
-    body.innerHTML='<div class="cline"><img src="assets/pack-cream.webp" width="76" height="76" alt="">'+
-      '<div><div class="nm">Smart Massage Gun</div><div class="sub">2 heads, Type-C cable and manual in each box</div>'+
-      '<div class="qty" role="group" aria-label="Quantity"><button type="button" data-dec aria-label="Decrease quantity"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">'+u+'</output><button type="button" data-inc aria-label="Increase quantity"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>'+
-      '<div class="lp">'+inr(full)+'<button class="rm" type="button" data-rm>Remove</button></div></div>'+
-      (u>=2?'<div class="giftline"><img src="assets/socks.webp" width="56" height="56" alt=""><div>Free Compression Socks<small>With the 2-gun bundle, as on paincompany.in</small></div><s>Rs. 399</s></div>':'<button class="btn btn-ghost btn-block upsell" type="button" id="upsell">Add a 2nd gun for just ₹2,100 more</button>');
-    $('#cBundleRow').style.display=u>=2?'':'none';
-    $('#cBundle').textContent='−'+inr(full-s);
-    $('#cSub').textContent=inr(full);
-    $('#cTot').textContent=inr(s);
-    $('#cUpiSave').textContent='−'+inr(s-upi(s));
-    $('#cUpi').textContent=inr(upi(s));
-    $('#checkout').href=checkoutUrl(u);
-    var up=$('#upsell');if(up)up.addEventListener('click',function(){add(1);$('#cartClose').focus()});
-  }
-  $('#cartBody').addEventListener('click',function(e){
-    var t=e.target.closest('button');if(!t)return;
-    if(t.hasAttribute('data-inc')){setQty(cart+1);($('[data-inc]')||$('#cartClose')).focus()}
-    else if(t.hasAttribute('data-dec')){setQty(cart-1);($('[data-dec]')||$('#cartClose')).focus()}
-    else if(t.hasAttribute('data-rm')){setQty(0);$('#cartClose').focus()}
+  /* ---------- Add to Cart: confirmation message only (no cart or checkout on this page) ---------- */
+  var atcMsg=$('#atcMsg'),atcT=0;
+  $('#addCart').addEventListener('click',function(){
+    clearTimeout(atcT);atcMsg.classList.remove('on');atcMsg.textContent='';
+    requestAnimationFrame(function(){atcMsg.textContent='Your product is added to cart.';atcMsg.classList.add('on')});
+    atcT=setTimeout(function(){atcMsg.classList.remove('on')},6000);
   });
-
-  /* ---------- drawer ---------- */
-  var drawer=$('#cart'),scrim=$('#scrim'),lastFocus=null;
-  function openCart(){
-    lastFocus=document.activeElement;drawer.hidden=false;
-    requestAnimationFrame(function(){drawer.classList.add('open');scrim.classList.add('open')});
-    document.body.style.overflow='hidden';setTimeout(function(){$('#cartClose').focus()},60);
-    document.addEventListener('keydown',trap);
-  }
-  function closeCart(){
-    drawer.classList.remove('open');scrim.classList.remove('open');document.body.style.overflow='';
-    document.removeEventListener('keydown',trap);setTimeout(function(){drawer.hidden=true},reduce?0:400);
-    if(lastFocus&&lastFocus.focus)lastFocus.focus();
-  }
-  function trap(e){
-    if(e.key==='Escape'){closeCart();return}
-    if(e.key!=='Tab')return;
-    var f=$$('button, a[href], input, [tabindex]:not([tabindex="-1"])',drawer).filter(function(x){return x.offsetParent!==null});
-    if(!f.length)return;var a=f[0],z=f[f.length-1];
-    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
-    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
-  }
-  $('#cartOpen').addEventListener('click',openCart);$('#cartClose').addEventListener('click',closeCart);scrim.addEventListener('click',closeCart);
-  /* Add to Cart: adds the selected tier. Buy Now: straight to checkout with the selected tier, like the product page. */
-  $('#addCart').addEventListener('click',function(){add(PACKS[state.pack].units);openCart()});
-  $('#buyNow').addEventListener('click',function(){window.location.href=checkoutUrl(PACKS[state.pack].units)});
 
   /* ---------- review slider in the buy box ---------- */
   (function(){var sl=$$('#rs .rs-slide'),db=$$('#rs .rs-dots button'),k=0,t;
@@ -1426,7 +1302,7 @@ p{margin:0}
 
   /* ---------- unboxing video (real file only) ---------- */
   var bm=$('#boxMedia'),bv=$('#boxVideo'),bsrc=bm.dataset.video;
-  if(bsrc){bv.src=bsrc;bv.poster='assets/box.webp';bv.hidden=false;$('#boxPoster').hidden=true;
+  if(bsrc){bv.poster=bm.dataset.poster||'assets/box.webp';bv.src=bsrc;bv.hidden=false;$('#boxPoster').hidden=true;
     if('IntersectionObserver' in window&&!reduce){new IntersectionObserver(function(es){es[0].isIntersecting?bv.play().catch(function(){}):bv.pause()},{threshold:.4}).observe(bm)}else{bv.controls=true}}
 
   /* ---------- 7. lifestyle story: pinned + horizontal on every screen size ---------- */
@@ -1490,7 +1366,7 @@ p{margin:0}
     requestAnimationFrame(step);
   })();
 
-  renderOffer();renderCart();sizeDay();
+  renderOffer();sizeDay();
   window.addEventListener('load',sizeDay);
   document.documentElement.classList.remove('no-js');
 })();
